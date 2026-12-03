@@ -734,7 +734,7 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd
 
 <script>
 (function(){
-var PIXEL_ID=''; // ← сюда ID пикселя Meta, например '1234567890'
+var PIXEL_ID='1725942002445117';
 var WFP='https://secure.wayforpay.com/button/b33ac9f4c43e0';
 var LS=function(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 // UTM и fbclid сохраняем при первом заходе
@@ -760,7 +760,8 @@ f.addEventListener('submit',function(e){e.preventDefault();var v=em.value.trim()
  var priceEl=document.querySelector('[data-b="price"]'),price=priceEl?priceEl.textContent:'';
  var utm={};try{utm=JSON.parse(LS('noara_utm')||'{}')}catch(x){}
  var payload=Object.assign({email:v,name:nm.value.trim(),price:price,page:location.href,ref:document.referrer,fbp:ck('_fbp'),fbc:ck('_fbc')},utm);
- track('InitiateCheckout',{value:+price||0,currency:'EUR',content_name:'Твой успешный год'});
+ var eid='ic_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);payload.event_id=eid;payload.consent=LS('noara_consent')||'';LS('noara_price',price);LS('noara_name',nm.value.trim());
+ if(window.fbq)fbq('track','InitiateCheckout',{value:+price||0,currency:'EUR',content_name:'Твой успешный год'},{eventID:eid});
  var done=false;function goPay(){if(done)return;done=true;location.href=WFP}
  try{fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true}).then(goPay,goPay)}catch(x){goPay()}
  setTimeout(goPay,1500)});

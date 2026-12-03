@@ -1,4 +1,5 @@
 const { put } = require('@vercel/blob');
+const { sendCapi } = require('./_capi');
 
 const clip = (v, n) => String(v == null ? '' : v).slice(0, n);
 
@@ -20,6 +21,10 @@ module.exports = async (req, res) => {
   try {
     await put('leads/' + ts.replace(/[:.]/g, '-') + '-' + Math.random().toString(36).slice(2, 8) + '.json',
       JSON.stringify(rec), { access: 'private', contentType: 'application/json', addRandomSuffix: false });
+    if (b.consent === 'yes') {
+      await sendCapi(req, { event_name: 'InitiateCheckout', event_id: clip(b.event_id, 80), email, name: rec.name, value: rec.price,
+        fbp: rec.fbp, fbc: rec.fbc, fbclid: rec.fbclid, page: rec.page });
+    }
     res.status(200).json({ ok: true });
   } catch (e) {
     console.error('lead save failed', e && e.message);

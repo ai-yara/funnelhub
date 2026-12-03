@@ -14,9 +14,18 @@ a.b{display:inline-flex;align-items:center;justify-content:center;min-height:64p
 <p style="margin-top:28px;font-size:18px">Есть вопросы? <a href="https://t.me/+ltUF2rCwXyowYjk6" style="color:#F3DDA4">Напиши в наш чат</a></p>
 </div>
 <script>
-(function(){var PIXEL_ID=''; // ← тот же ID пикселя, что в index.html
-if(!PIXEL_ID)return;var c;try{c=localStorage.getItem('noara_consent')}catch(e){}if(c!=='yes')return;
+(function(){var PIXEL_ID='1725942002445117';
+var LS=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
+if(LS('noara_consent')!=='yes')return;
+function ck(n){var m=document.cookie.match('(?:^|; )'+n+'=([^;]*)');return m?decodeURIComponent(m[1]):''}
+var email=LS('noara_email')||'',price=LS('noara_price')||'100',name=LS('noara_name')||'',utm={};try{utm=JSON.parse(LS('noara_utm')||'{}')}catch(e){}
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init',PIXEL_ID);fbq('track','PageView');var key='noara_purchase_sent';var sent;try{sent=sessionStorage.getItem(key)}catch(e){}if(!sent){fbq('track','Purchase',{currency:'EUR',value:100,content_name:'Твой успешный год'});try{sessionStorage.setItem(key,'1')}catch(e){}}})();
+fbq('init',PIXEL_ID,email?{em:email.toLowerCase()}:{});fbq('track','PageView');
+var key='noara_purchase_sent',sent;try{sent=sessionStorage.getItem(key)}catch(e){}
+if(!sent){var eid='pu_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);
+ fbq('track','Purchase',{currency:'EUR',value:+price||100,content_name:'Твой успешный год'},{eventID:eid});
+ setTimeout(function(){try{fetch('/api/event',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({event_name:'Purchase',event_id:eid,consent:'yes',email:email,name:name,value:price,fbp:ck('_fbp'),fbc:ck('_fbc'),fbclid:utm.fbclid||'',page:location.href})})}catch(e){}},800);
+ try{sessionStorage.setItem(key,'1')}catch(e){}}
+})();
 </script>
 </body></html>
