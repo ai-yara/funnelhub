@@ -581,7 +581,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #C4603A;outline-offset:3p
 <div style="font-size: 19px; color: #C9E3E0"><span data-b="tlabel"></span></div>
 <div style="font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums"><span data-b="timer"></span></div>
 <a href="https://secure.wayforpay.com/button/b33ac9f4c43e0" data-pay class="btn ba" style="display: flex; justify-content: center; align-items: center; min-height: 72px; border-radius: 18px; font-size: 24px; font-weight: 700; text-decoration: none">Хочу на марафон</a>
-<span style="font-size: 17px; color: #C9E3E0; text-align: center">Безопасная оплата через WayForPay</span>
+<span style="font-size: 17px; color: #C9E3E0; text-align: center">Безопасная оплата через WayForPay · <a href="https://docs.google.com/document/d/1GiU6qJCK-RnguXp6FK-3aanNyHpkomDk/edit?usp=sharing" target="_blank" rel="noopener" style="color:#C9E3E0">оферта</a></span>
 </div>
 </div>
 <ol aria-label="Шкала цен" style="margin: 18px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px">
@@ -668,7 +668,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #C4603A;outline-offset:3p
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between">
 <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600; letter-spacing: .2em; color: #FBF6EE">NOARA SPACE</span><span style="font-size: 15px; letter-spacing: .24em; color: #E2C17A">MIND • BODY • ENERGY</span></span>
 <span>Чат: <a href="https://t.me/+ltUF2rCwXyowYjk6" style="color:inherit">вопросы о марафоне</a> · Telegram: <a href="https://t.me/kundalini23" style="color:inherit">@kundalini23</a> · Instagram: <a href="https://instagram.com/anastasia_aloshyna" style="color:inherit">@anastasia_aloshyna</a></span>
-<span>© 2026 NOARA SPACE</span>
+<span><a href="https://docs.google.com/document/d/1GiU6qJCK-RnguXp6FK-3aanNyHpkomDk/edit?usp=sharing" target="_blank" rel="noopener" style="color:inherit">Публичная оферта</a> · © 2026 NOARA SPACE</span>
 </div>
 </footer>
 <div id="mbar" hidden style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: 10px 16px; background: #FFFDF8; border-top: 1px solid #EADFCB; box-shadow: 0 -8px 24px rgba(43,42,58,.12); display: flex; align-items: center; gap: 12px">
@@ -694,7 +694,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #C4603A;outline-offset:3p
 <input id="pmEmail" name="email" type="email" required autocomplete="email" inputmode="email" style="width: 100%; box-sizing: border-box; min-height: 54px; padding: 0 16px; border: 1.5px solid #D9CDB8; border-radius: 14px; background: #FFFFFF; font: inherit; font-size: 19px; color: #173A40">
 <div id="pmErr" role="alert" style="min-height: 22px; margin: 6px 0 8px; font-size: 16px; color: #A3361E"></div>
 <button type="submit" id="pmGo" class="btn ba" style="width: 100%; min-height: 64px; border: 0; border-radius: 16px; font: inherit; font-size: 22px; font-weight: 700">Перейти к оплате</button>
-<p style="margin: 12px 0 0; font-size: 14px; line-height: 1.4; color: #4F6466; text-align: center">Нажимая кнопку, ты соглашаешься на обработку email для связи по марафону.</p>
+<p style="margin: 12px 0 0; font-size: 14px; line-height: 1.4; color: #4F6466; text-align: center">Нажимая кнопку, ты принимаешь условия <a href="https://docs.google.com/document/d/1GiU6qJCK-RnguXp6FK-3aanNyHpkomDk/edit?usp=sharing" target="_blank" rel="noopener" style="color:#173A40">публичной оферты</a> и соглашаешься на обработку email для связи по марафону.</p>
 </form>
 </div>
 <script>
@@ -764,6 +764,18 @@ f.addEventListener('submit',function(e){e.preventDefault();var v=em.value.trim()
  var done=false;function goPay(){if(done)return;done=true;location.href=WFP}
  try{fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true}).then(goPay,goPay)}catch(x){goPay()}
  setTimeout(goPay,1500)});
+})();
+</script>
+
+<script>
+// Точная прокрутка к якорю: фото выше по странице догружаются во время прокрутки и сдвигают блок
+(function(){
+function go(id,smooth){var el=document.getElementById(id);if(!el)return;var y=el.getBoundingClientRect().top+scrollY;window.scrollTo({top:y,behavior:smooth?'smooth':'auto'});return el}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);if(!id||!document.getElementById(id))return;e.preventDefault();
+ // догружаем картинки между текущим местом и целью, чтобы высота не менялась
+ document.querySelectorAll('img[loading="lazy"]').forEach(function(i){i.loading='eager'});
+ go(id,true);var n=0,t=setInterval(function(){var el=document.getElementById(id),d=Math.abs(el.getBoundingClientRect().top);if(d>4)go(id,false);if(++n>12)clearInterval(t)},180);
+ if(history.replaceState)history.replaceState(null,'','#'+id)});
 })();
 </script>
 </body>
