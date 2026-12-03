@@ -1,1 +1,14 @@
-{ "cleanUrls": true, "headers": [ { "source": "/img/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" } ] }, { "source": "/api/(.*)", "headers": [ { "key": "Cache-Control", "value": "no-store" } ] } ] }
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/", "destination": "/marathon", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/marathon", "destination": "/index.html" },
+    { "source": "/marathon/thanks", "destination": "/thanks.html" }
+  ],
+  "headers": [
+    { "source": "/img/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" } ] },
+    { "source": "/api/(.*)", "headers": [ { "key": "Cache-Control", "value": "no-store" } ] }
+  ]
+}
